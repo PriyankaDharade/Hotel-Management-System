@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment Page</title>
+    <style>
+        /* Your CSS styles here */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        header {
+            width: 100vw;
+            min-height: 100vh;
+            background: #34495e;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 800px;
+            min-height: 500px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0.5rem 1.5rem;
+        }
+
+        .right {
+            flex-basis: 50%;
+        }
+
+        form {
+            padding: 1rem;
+            width: 400px;
+        }
+
+        h3 {
+            margin-top: 1rem;
+            color: #2c3e50;
+        }
+
+        form input[type="text"] {
+            width: 100%;
+            padding: 0.5rem 0.7rem;
+            margin: 0.5rem 0;
+            outline: none;
+        }
+
+        #zip {
+            display: flex;
+            margin-top: 0.5rem;
+        }
+
+        #zip select {
+            padding: 0.5rem 0.7rem;
+        }
+
+        #zip input[type="number"] {
+            padding: 0.5rem 0.7rem;
+            margin-left: 5px;
+        }
+
+        input[type="text"][readonly] {
+            background-color: #f0f0f0;
+            /* Adjust other styles as needed */
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 1rem 1rem;
+            background: #34495e;
+            color: white;
+            border: none;
+            outline: none;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: #2c3e50;
+        }
+
+        #cvvError {
+            color: red;
+        }
+
+        .invalid {
+            border: 1px solid red;
+        }
+
+        @media only screen and (max-width: 770px) {
+            .container {
+                flex-direction: column;
+            }
+
+            body {
+                overflow-x: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="right">
+                <h3>PAYMENT FORM</h3>
+                <form action="payment.jsp" method="post" id="paymentForm">
+                    Accepted Card <br>
+                    <img src="card1.png" width="100">
+                    <img src="card2.png" width="50">
+                    <br><br>
+                    Owner Name
+                    <input type="text" name="name" id="name" placeholder="Owner name">
+                    Credit card number
+                    <input type="text" name="cardno" id="cardno" placeholder="Enter card number">
+                    Exp year
+                    <input type="text" name="years" id="year" placeholder="Enter Year">
+                    CVV
+                    <input type="text" name="cvv" id="cvv" placeholder="Enter CVV">
+                    <span id="cvvError"></span><BR> <!-- Error message placeholder -->
+                    <!-- Other form fields -->
+                    Amount
+                    <input type="text" name="amount" id="amount" readonly>
+                    <input type="submit" value="Proceed to Pay" id="detailsButton">
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    // Retrieve the total price from the query parameters
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const totalPrice = urlParams.get('price');
+
+    // Display the total price in the payment form
+    const amountInput = document.getElementById('amount');
+    amountInput.value = totalPrice;
+
+    // Validate CVV
+    const cvvInput = document.getElementById('cvv');
+    const cvvError = document.getElementById('cvvError');
+
+    cvvInput.addEventListener('input', function() {
+        const cvvValue = cvvInput.value.trim();
+
+        if (!/^\d{3}$/.test(cvvValue)) {
+            cvvError.textContent = 'CVV must be exactly 3 digits';
+            cvvInput.classList.add('invalid');
+        } else {
+            cvvError.textContent = '';
+            cvvInput.classList.remove('invalid');
+        }
+    });
+
+    // Prevent form submission if CVV is invalid
+    const form = document.getElementById('paymentForm');
+    form.addEventListener('submit', function(event) {
+        const cvvValue = cvvInput.value.trim();
+
+        if (!/^\d{3}$/.test(cvvValue)) {
+            cvvError.textContent = 'CVV must be exactly 3 digits';
+            cvvInput.classList.add('invalid');
+            event.preventDefault();
+        }
+    });
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Form</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+        /* Your CSS styles */
+        :root {
+            --primary: #0077b6;
+            --secondary: #48cae4;
+            --black: #333;
+            --white: #fff;
+            --box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            border: none;
+            text-decoration: none;
+            text-transform: capitalize;
+            transition: .2s linear;
+        }
+
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 5rem 7%;
+        }
+
+        .heading {
+            font-size: 4rem;
+            color: var(--primary);
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bolder;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 1rem 3rem;
+            background: var(--primary);
+            border-radius: .5rem;
+            color: var(--white);
+            font-size: 1.7rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+        }
+
+        .reservation form {
+            padding: 2rem;
+            border: .2rem solid rgba(0, 0, 0, 0.1);
+            border-radius: 1.5rem;
+            background-color: #fff;
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .reservation form .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            background-color: #f4f4f4;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
+        }
+
+        .reservation form .container .box {
+            flex: 1 1 40rem;
+            position: relative;
+        }
+
+        .reservation form .container .box p {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .reservation form .container .box .input {
+            font-size: 1.8rem;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border: .2rem solid rgba(0, 0, 0, 0.1);
+            color: var(--black);
+            transition: border-color 0.3s;
+            background-color: #fff;
+        }
+
+        .reservation form .container .box .input:hover,
+        .reservation form .container .box .input:focus {
+            border-color: var(--primary);
+            background-color: #f0f0f0;
+        }
+
+        .box p span {
+            color: var(--secondary);
+        }
+
+        /* Additional styles */
+        body {
+            background-color: #f8f8f8;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #guestErrorMessage {
+            font-size: 1.6rem; /* Increase font size */
+            margin-top: 1rem; /* Add some top margin */
+        }
+    </style>
+</head>
+<body>
+    <section class="reservation" id="reservation">
+        <div class="wrapper">
+            <h1 class="heading">~~BOOKING FORM~~</h1>
+            <form action="bookingform.jsp" method="post" id="bookingForm">
+                <div class="container">
+                    <div class="box">
+                        <p>Name <span>*</span></p>
+                        <input type="text" class="input" name="name" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="box">
+                        <p>Email <span>*</span></p>
+                        <input type="text" class="input" name="email" id="email" placeholder="Your Email" required autocapitalize="off" style="text-transform: lowercase;">
+                    </div>
+                    <div class="box">
+                        <p>Check-in <span>*</span></p>
+                        <input type="date" class="input" name="checkin" id="checkin" required>
+                    </div>
+                    <div class="box">
+                        <p>Check-out <span>*</span></p>
+                        <input type="date" class="input" name="checkout" id="checkout" required>
+                    </div>
+                    <div class="box">
+                        <p>Adults <span>*</span></p>
+                        <select name="adult" class="input" name="adult" id="adult" required>
+                            <option value="0">0 adult</option>
+                            <option value="1">1 adult</option>
+                            <option value="2">2 adult</option>
+                            <option value="3">3 adult</option>
+                            <option value="4">4 adult</option>
+                            <option value="5">5 adult</option>
+                            <option value="6">6 adult</option>
+                        </select>
+                    </div>
+                    <div class="box">
+                        <p>Children(If Below 8) <span>*</span></p>
+                        <select name="child" class="input" name="child" id="child" required>
+                            <option value="0">0 children</option>
+                            <option value="1">1 children</option>
+                            <option value="2">2 children</option>
+                            <option value="3">3 children</option>
+                            <option value="4">4 children</option>
+                            <option value="5">5 children</option>
+                            <option value="6">6 children</option>
+                        </select>
+                        <p id="guestErrorMessage" style="color: red;"></p>
+                    </div>
+                    <div class="box">
+                        <p> Adult Price <span>*</span></p>
+                        <input type="text" class="input" id="adultprice" name="adultprice" readonly>
+                    </div>
+                    <div class="box">
+                        <p> Child Price <span>*</span></p>
+                        <input type="text" class="input" id="childprice" name="childprice" readonly>
+                    </div>
+                    
+                    <div class="box">
+                        <p>Room Type <span>*</span></p>
+                        <input type="text" class="input" id="roomType" name="roomType" readonly>
+                    </div>
+                    <div class="box">
+                        <p>Total Guests <span>*</span></p>
+                        <input type="text" class="input" id="totalGuests" name="totalGuests" placeholder="Total Guests" readonly>
+                    </div>
+                    <div class="box">
+                        <p>Total Days <span>*</span></p>
+                        <input type="text" class="input" id="totalDays" name="totalDays" placeholder="Total Days" readonly>
+                    </div>
+                    <div class="box">
+                        <p>Price <span>*</span></p>
+                        <input type="text" class="input" id="price" name="price" placeholder="Price" readonly>
+                    </div>
+                </div>
+                <input type="submit" value="Book" class="btn">
+            </form>
+            
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const roomTypeInput = document.getElementById('roomType');
+            const roomTypeParam = new URLSearchParams(window.location.search).get('roomType');
+            const adultPriceParam = parseInt(new URLSearchParams(window.location.search).get('price'));
+            const childPriceParam = parseInt(new URLSearchParams(window.location.search).getAll('price')[1]); // Get the child price
+
+            roomTypeInput.value = roomTypeParam;
+
+            const adultSelect = document.getElementById('adult');
+            const childSelect = document.getElementById('child');
+            const totalGuestsInput = document.getElementById('totalGuests');
+            const checkinInput = document.getElementById('checkin');
+            const checkoutInput = document.getElementById('checkout');
+            const totalDaysInput = document.getElementById('totalDays');
+            const priceInput = document.getElementById('price');
+            const adultPriceInput = document.getElementById('adultprice'); // Get the adult price input
+            const childPriceInput = document.getElementById('childprice'); // Get the child price input
+
+            function calculateTotalGuests() {
+                const adults = parseInt(adultSelect.value);
+                const children = parseInt(childSelect.value);
+                const totalGuests = adults + children;
+                totalGuestsInput.value = totalGuests;
+                return totalGuests;
+            }
+
+            function calculateDays() {
+                const checkinDate = new Date(checkinInput.value);
+                const checkoutDate = new Date(checkoutInput.value);
+                const oneDay = 24 * 60 * 60 * 1000; // hours * minutes * seconds * milliseconds
+                const diffDays = Math.round(Math.abs((checkinDate - checkoutDate) / oneDay));
+                return diffDays;
+            }
+
+            function calculatePrice() {
+                const adults = parseInt(adultSelect.value);
+                const children = parseInt(childSelect.value);
+                const days = calculateDays();
+                let roomPrice = 0;
+
+
+                const adultPrice = adultPriceParam * days * adults; // Calculate adult price
+                const childPrice = childPriceParam * days * children; // Calculate child price
+                const totalPrice = adultPrice + childPrice; // Calculate total price
+                priceInput.value = totalPrice;
+                adultPriceInput.value = adultPrice;
+                childPriceInput.value = childPrice;
+                totalGuestsInput.value = adults + children; // Update total guests here
+                totalDaysInput.value = days;
+            }
+
+            adultSelect.addEventListener('change', calculatePrice);
+            childSelect.addEventListener('change', calculatePrice);
+            checkinInput.addEventListener('change', calculatePrice);
+            checkoutInput.addEventListener('change', calculatePrice);
+
+            calculateTotalGuests(); // Initialize total guests
+            calculatePrice(); // Initialize total price
+            
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+        // Your existing JavaScript code
+        
+        function validateGuests() {
+            const adultSelect = document.getElementById('adult');
+            const childSelect = document.getElementById('child');
+            const adults = parseInt(adultSelect.value);
+            const children = parseInt(childSelect.value);
+            if (adults === 0 && children === 0) {
+                document.getElementById('guestErrorMessage').innerText = 'Select at least one guest';
+                return false;
+            }
+            // Clear the error message if guests are valid
+            document.getElementById('guestErrorMessage').innerText = '';
+            return true;
+        }
+
+        const bookingForm = document.getElementById('bookingForm'); // Corrected id
+        bookingForm.addEventListener('submit', function(event) {
+            if (!validateGuests()) {
+                event.preventDefault(); // Prevent form submission if validation fails
+            }
+        });
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0'); // January is 0!
+    const yyyy = today.getFullYear();
+    const minDate = yyyy + '-' + mm + '-' + dd;
+
+    document.getElementById('checkin').setAttribute('min', minDate);
+    document.getElementById('checkout').setAttribute('min', minDate);
+});
+
+    </script>
+</body>
+</html>
